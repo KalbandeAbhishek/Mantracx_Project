@@ -1,0 +1,71 @@
+
+/* Remove default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Website body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #172554;
+    color: white;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Navigation links */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Home section */
+#home {
+    background-color: #dbeafe;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* Other sections */
+section {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+/* Section headings */
+section h1,
+section h2 {
+    margin-bottom: 15px;
+}
+
+/* Paragraphs */
+section p {
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Button hover */
+button:hover {
+    background-color: #1d4ed8;
+}
