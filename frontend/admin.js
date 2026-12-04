@@ -3,7 +3,7 @@
 // 1. CONNECT ADMIN DASHBOARD WITH BACKEND
 // ==========================================
 
-const socket = io("http://localhost:5000");
+const socket = io("https://mantracx-project.onrender.com");
 
 // Store chart objects
 let hourlyChart;
@@ -61,7 +61,7 @@ socket.on("analyticsUpdated", () => {
 
 function loadSummary() {
 
-    fetch("http://localhost:5000/api/analytics/summary")
+    fetch("https://mantracx-project.onrender.com/api/analytics/summary")
 
         .then(response => response.json())
 
@@ -92,7 +92,7 @@ function loadSummary() {
 
 function loadHourly() {
 
-    fetch("http://localhost:5000/api/analytics/hourly")
+    fetch("https://mantracx-project.onrender.com/api/analytics/hourly")
 
         .then(response => response.json())
 
@@ -196,7 +196,7 @@ function loadHourly() {
 
 function loadDaily() {
 
-    fetch("http://localhost:5000/api/analytics/daily?range=last7days")
+    fetch("https://mantracx-project.onrender.com/api/analytics/daily?range=last7days")
 
         .then(response => response.json())
 
@@ -279,7 +279,7 @@ function loadDaily() {
 
 function loadLocation() {
 
-    fetch("http://localhost:5000/api/analytics/location")
+    fetch("https://mantracx-project.onrender.com/api/analytics/location")
 
         .then(response => response.json())
 
@@ -457,7 +457,7 @@ function showNotification(visitor) {
 
 function loadVisitorMap() {
 
-    fetch("http://localhost:5000/api/analytics/map")
+    fetch("https://mantracx-project.onrender.com/api/analytics/map")
 
         .then(response => response.json())
 

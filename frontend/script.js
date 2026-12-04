@@ -159,7 +159,7 @@ function sendLocationEvent(locationData) {
     console.log("Page View Event:", pageViewEvent);
 
     // Send event to backend API
-    fetch("http://localhost:5000/api/track", {
+    fetch("https://mantracx-project.onrender.com", {
 
         method: "POST",
 
@@ -210,7 +210,7 @@ function trackButtonClick(buttonName) {
     };
 
     // Send click event to backend
-    fetch("http://localhost:5000/api/track", {
+    fetch("https://mantracx-project.onrender.com", {
 
         method: "POST",
 
