@@ -1,5 +1,6 @@
-
 const express = require("express");
+const http = require("http");
+const { Server } = require("socket.io");
 const cors = require("cors");
 require("dotenv").config();
 
@@ -7,6 +8,29 @@ const { connectDB } = require("./db");
 
 // Create Express application
 const app = express();
+
+// Create HTTP server
+const server = http.createServer(app);
+
+// Connect Socket.IO with server
+const io = new Server(server, {
+    cors: {
+        origin: "*"
+    }
+});
+
+
+// Check admin connection
+io.on("connection", (socket) => {
+
+    console.log("Admin connected:", socket.id);
+
+    // Check when admin disconnects
+    socket.on("disconnect", () => {
+        console.log("Admin disconnected:", socket.id);
+    });
+
+});
 
 // Middleware
 app.use(cors());
@@ -78,7 +102,18 @@ app.post("/api/track", async (req, res) => {
 
     try {
         // Get data from frontend
-        const { visitorId, eventType, page, timestamp, buttonName } = req.body;
+        const {
+            visitorId,
+            eventType,
+            page,
+            timestamp,
+            buttonName,
+            area,
+            city,
+            state,
+            latitude,
+            longitude
+        } = req.body;
 
         // Check required data
         if (!visitorId || !eventType || !page || !timestamp) {
@@ -107,6 +142,7 @@ app.post("/api/track", async (req, res) => {
                 visitorId: visitorId
             });
 
+
             // Save only if visitor is new
             if (!existingVisitor) {
 
@@ -120,19 +156,81 @@ app.post("/api/track", async (req, res) => {
                 }
 
                 // Get visitor location
-                const location = await getVisitorLocation(ipAddress);
+                let location;
 
-                // Save visitor in MongoDB
+                // Check whether GPS location is available
+                if (
+                    area && area !== "Unknown" &&
+                    city && city !== "Unknown" &&
+                    state && state !== "Unknown"
+                ) {
+                    // Use GPS location
+                    location = {
+                        area: area,
+                        city: city,
+                        state: state
+                    };
+
+                    console.log("GPS Location Used:", location);
+
+                } else {
+                    // Use IP location if GPS is unavailable
+                    location = await getVisitorLocation(ipAddress);
+
+                    console.log("IP Location Used:", location);
+                }
+
+                // Save new visitor in MongoDB
                 await visitorsCollection.insertOne({
                     visitorId: visitorId,
                     area: location.area,
                     city: location.city,
                     state: location.state,
+
+                    // Save GPS coordinates
+                    latitude: latitude,
+                    longitude: longitude,
+
                     firstVisit: eventTime
+                });
+
+                // Send notification to Admin Dashboard
+                io.emit("newVisitor", {
+                    area: location.area,
+                    city: location.city,
+                    state: location.state,
+                    timestamp: eventTime
                 });
 
                 console.log("New Visitor Saved:", visitorId);
             }
+
+            // Update existing visitor if old location is Unknown
+            else if (
+                existingVisitor.area === "Unknown" &&
+                area && area !== "Unknown" &&
+                city && city !== "Unknown" &&
+                state && state !== "Unknown"
+            ) {
+
+                await visitorsCollection.updateOne(
+                    { visitorId: visitorId },
+                    {
+                        $set: {
+                            area: area,
+                            city: city,
+                            state: state,
+
+                            // Update GPS coordinates
+                            latitude: latitude,
+                            longitude: longitude
+                        }
+                    }
+                );
+
+                console.log("Visitor Location Updated:", visitorId);
+            }
+
         }
 
 
@@ -145,12 +243,18 @@ app.post("/api/track", async (req, res) => {
             buttonName: buttonName
         });
 
+        // Notify Admin Dashboard to refresh analytics
+        io.emit("analyticsUpdated");
+
+        console.log("Analytics Update Sent!");
+
         // Send response
         res.status(201).json({
             success: true,
             message: "Event saved successfully!",
             eventId: result.insertedId
         });
+
 
     } catch (error) {
         console.log(error);
@@ -444,6 +548,79 @@ app.get("/api/analytics/location", async (req, res) => {
         });
     }
 });
+
+
+
+// API to get visitor data for map
+app.get("/api/analytics/map", async (req, res) => {
+
+    try {
+
+        // Get visitors who have valid GPS coordinates
+        const mapData = await visitorsCollection.aggregate([
+
+            // Ignore visitors without valid coordinates
+            {
+                $match: {
+                    latitude: { $type: "number" },
+                    longitude: { $type: "number" }
+                }
+            },
+
+            // Round coordinates to approximately 100 meters
+            {
+                $addFields: {
+                    mapLatitude: { $round: ["$latitude", 3] },
+                    mapLongitude: { $round: ["$longitude", 3] }
+                }
+            },
+
+            // Group visitors at nearby map locations
+            {
+                $group: {
+                    _id: {
+                        latitude: "$mapLatitude",
+                        longitude: "$mapLongitude",
+                        area: "$area",
+                        city: "$city",
+                        state: "$state"
+                    },
+                    totalVisitors: { $sum: 1 }
+                }
+            },
+
+            // Prepare final response
+            {
+                $project: {
+                    _id: 0,
+                    latitude: "$_id.latitude",
+                    longitude: "$_id.longitude",
+                    area: "$_id.area",
+                    city: "$_id.city",
+                    state: "$_id.state",
+                    totalVisitors: 1
+                }
+            }
+
+        ]).toArray();
+
+        // Send map data
+        res.json({
+            success: true,
+            mapData: mapData
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to get visitor map data"
+        });
+    }
+});
+
 
 
 
@@ -1033,7 +1210,7 @@ async function startServer() {
 
         const PORT = process.env.PORT || 5000;
 
-        app.listen(PORT, () => {
+        server.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
         });
 

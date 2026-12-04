@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mantracx Admin Dashboard</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+
+    <!-- Dashboard Header -->
+    <header>
+        <h1>Mantracx Admin Dashboard</h1>
+        <p>Website Traffic Analytics</p>
+    </header>
+
+    <!-- Dashboard Main Content -->
+    <main>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+
+            <div class="card">
+                <h3>Total Visitors</h3>
+                <h2 id="totalVisitors">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Page Views</h3>
+                <h2 id="totalPageViews">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Clicks</h3>
+                <h2 id="totalClicks">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Hourly Traffic -->
+        <section class="dashboard-section">
+            <h2>Hourly Traffic</h2>
+
+            <!-- Hourly Traffic Line Chart -->
+            <canvas id="hourlyChart"></canvas>
+
+            <div id="hourlyReport"></div>
+        </section>
+
+
+        <!-- Daily Traffic Chart -->
+        <section class="dashboard-section">
+            <h2>Daily Traffic</h2>
+            <canvas id="dailyChart"></canvas>
+        </section>
+
+        <!-- Peak and Lowest Traffic -->
+
+        <section class="dashboard-section">
+            <h2>Traffic Insights</h2>
+
+            <div class="insights-container">
+
+                <!-- Peak Traffic Card -->
+                <div class="insight-card peak-card">
+                    <h3>Peak Traffic</h3>
+                    <h2 id="peakViews">0</h2>
+                    <p>Total Page Views</p>
+                    <h4 id="peakHours">Loading...</h4>
+                </div>
+
+                <!-- Lowest Traffic Card -->
+                <div class="insight-card lowest-card">
+                    <h3>Lowest Traffic</h3>
+                    <h2 id="lowestViews">0</h2>
+                    <p>Total Page Views</p>
+                    <h4 id="lowestHours">Loading...</h4>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- Location Analytics -->
+
+        <!-- Location Analytics -->
+        <section class="dashboard-section">
+            <h2>Location Analytics</h2>
+
+            <!-- Select Location Type -->
+            <select id="locationType">
+                <option value="area">Area Wise Visitors</option>
+                <option value="city" selected>City Wise Visitors</option>
+                <option value="state">State Wise Visitors</option>
+            </select>
+
+            <!-- Location Chart -->
+            <canvas id="locationChart"></canvas>
+
+        </section>
+
+        <!-- Visitor Location Map -->
+        <section class="dashboard-section">
+
+            <h2>Live Visitor Location Map</h2>
+
+            <p>Explore visitors by their geographical location</p>
+
+            <!-- Interactive Map -->
+            <div id="visitorMap"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- socket.io -->
+    <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+
+    <!-- Leaflet Map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Connect JavaScript file -->
+    <script src="admin.js"></script>
+
+    <div id="notificationContainer"></div>
+
+</body>
+
+</html>
