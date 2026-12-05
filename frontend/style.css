@@ -1,71 +1,415 @@
 
-/* Remove default spacing */
+/* =====================================
+   1. GLOBAL STYLING
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Website body */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f8;
-    color: #333;
+html {
+    scroll-behavior: smooth;
 }
 
-/* Header */
-header {
-    background-color: #172554;
-    color: white;
-    padding: 20px 40px;
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #172554;
+    line-height: 1.6;
+}
 
+/* =====================================
+   2. WEBSITE HEADER
+===================================== */
+
+.site-header {
+    background-color: #ffffff;
+    padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    box-shadow: 0 3px 15px rgba(15, 23, 42, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-/* Navigation links */
-nav a {
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background-color: #1d4ed8;
     color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-size: 21px;
+    color: #172554;
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    color: #475569;
     text-decoration: none;
-    margin-left: 20px;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
-/* Home section */
-#home {
-    background-color: #dbeafe;
-    text-align: center;
-    padding: 80px 20px;
+nav a:hover {
+    color: #2563eb;
 }
 
-/* Other sections */
+/* =====================================
+   3. COMMON SECTION STYLING
+===================================== */
+
 section {
-    text-align: center;
-    padding: 50px 20px;
+    padding: 90px 7%;
 }
 
-/* Section headings */
-section h1,
-section h2 {
+.section-tag {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
     margin-bottom: 15px;
 }
 
-/* Paragraphs */
-section p {
+/* =====================================
+   4. HOME SECTION
+===================================== */
+
+.home-section {
+    min-height: 520px;
+    background: linear-gradient(120deg, #172554, #1e40af);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.home-content .section-tag {
+    color: #93c5fd;
+}
+
+.home-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
     margin-bottom: 20px;
 }
 
-/* Buttons */
+.home-content p {
+    font-size: 19px;
+    color: #dbeafe;
+    margin-bottom: 30px;
+}
+
+.home-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+.visual-circle {
+    width: 260px;
+    height: 260px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.transport-icon {
+    font-size: 65px;
+    color: #93c5fd;
+}
+
+.visual-text {
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+}
+
+/* =====================================
+   5. BUTTONS
+===================================== */
+
+/* Button Styling */
+
 button {
     background-color: #2563eb;
     color: white;
     border: none;
-    padding: 12px 25px;
-    border-radius: 5px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
+
+    transition: 
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
 }
 
-/* Button hover */
+/* Mouse Hover */
 button:hover {
     background-color: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+}
+
+/* Button Click */
+button:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 2px 5px rgba(37, 99, 235, 0.2);
+}
+
+/* Keyboard Focus */
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 4px;
+}
+
+/* Home Button */
+.home-section button {
+    background-color: #ffffff;
+    color: #1d4ed8;
+}
+
+.home-section button:hover {
+    background-color: #dbeafe;
+}
+
+
+/* =====================================
+   6. SERVICES SECTION
+===================================== */
+
+.services-section {
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+.section-heading p,
+.about-content p {
+    color: #64748b;
+}
+
+.service-content {
+    max-width: 650px;
+    margin: auto;
+}
+
+.service-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 35px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.service-number {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #64748b;
+}
+
+/* =====================================
+   7. ABOUT SECTION
+===================================== */
+
+.about-section {
+    background-color: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.about-content {
+    max-width: 500px;
+}
+
+.about-content p {
+    margin-bottom: 25px;
+}
+
+.about-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.about-box {
+    width: 300px;
+    min-height: 200px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #1e40af, #172554);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 35px rgba(30, 64, 175, 0.2);
+}
+
+.about-box span {
+    color: #93c5fd;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.about-box h3 {
+    font-size: 23px;
+}
+
+/* =====================================
+   8. WEBSITE FOOTER
+===================================== */
+
+.site-footer {
+    background-color: #172554;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 14px;
+}
+
+/* =====================================
+   9. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    nav {
+        gap: 22px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .home-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .home-content h1 {
+        font-size: 36px;
+    }
+
+    .visual-circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .transport-icon {
+        font-size: 48px;
+    }
+
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-box {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .section-heading h2,
+    .about-content h2 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .home-content h1 {
+        font-size: 30px;
+    }
+
+    .service-card {
+        padding: 25px 18px;
+    }
 }

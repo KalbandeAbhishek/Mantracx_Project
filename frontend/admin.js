@@ -124,9 +124,33 @@ function loadHourly() {
                     options: {
                         responsive: true,
 
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: "#e2e8f0"
+                                }
+                            }
+                        },
+
                         scales: {
+                            x: {
+                                ticks: {
+                                    color: "#94a3b8"
+                                },
+                                grid: {
+                                    color: "rgba(148, 163, 184, 0.1)"
+                                }
+                            },
+
                             y: {
-                                beginAtZero: true
+                                beginAtZero: true,
+
+                                ticks: {
+                                    color: "#94a3b8"
+                                },
+                                grid: {
+                                    color: "rgba(148, 163, 184, 0.1)"
+                                }
                             }
                         }
                     }
@@ -236,9 +260,33 @@ function loadDaily() {
                     options: {
                         responsive: true,
 
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: "#e2e8f0"
+                                }
+                            }
+                        },
+
                         scales: {
+                            x: {
+                                ticks: {
+                                    color: "#94a3b8"
+                                },
+                                grid: {
+                                    color: "rgba(148, 163, 184, 0.1)"
+                                }
+                            },
+
                             y: {
-                                beginAtZero: true
+                                beginAtZero: true,
+
+                                ticks: {
+                                    color: "#94a3b8"
+                                },
+                                grid: {
+                                    color: "rgba(148, 163, 184, 0.1)"
+                                }
                             }
                         }
                     }
@@ -336,9 +384,33 @@ function loadLocation() {
                         options: {
                             responsive: true,
 
+                            plugins: {
+                                legend: {
+                                    labels: {
+                                        color: "#e2e8f0"
+                                    }
+                                }
+                            },
+
                             scales: {
+                                x: {
+                                    ticks: {
+                                        color: "#94a3b8"
+                                    },
+                                    grid: {
+                                        color: "rgba(148, 163, 184, 0.1)"
+                                    }
+                                },
+
                                 y: {
-                                    beginAtZero: true
+                                    beginAtZero: true,
+
+                                    ticks: {
+                                        color: "#94a3b8"
+                                    },
+                                    grid: {
+                                        color: "rgba(148, 163, 184, 0.1)"
+                                    }
                                 }
                             }
                         }

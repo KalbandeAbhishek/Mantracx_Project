@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,136 +6,321 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mantracx Admin Dashboard</title>
+    <title>Mantracx | Admin Dashboard</title>
 
-    <!-- Connect CSS file -->
+    <!-- CSS -->
     <link rel="stylesheet" href="admin.css">
 
     <!-- Leaflet Map CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 
 <body>
 
-    <!-- Dashboard Header -->
-    <header>
-        <h1>Mantracx Admin Dashboard</h1>
-        <p>Website Traffic Analytics</p>
-    </header>
+    <div class="dashboard-container">
 
-    <!-- Dashboard Main Content -->
-    <main>
+        <!-- ================================= -->
+        <!-- SIDEBAR -->
+        <!-- ================================= -->
 
-        <!-- Summary Cards -->
-        <section class="summary-cards">
+        <aside class="sidebar">
 
-            <div class="card">
-                <h3>Total Visitors</h3>
-                <h2 id="totalVisitors">0</h2>
+            <div class="sidebar-logo">
+                <h2>MANTRACX</h2>
+                <p>Analytics Platform</p>
             </div>
 
-            <div class="card">
-                <h3>Total Page Views</h3>
-                <h2 id="totalPageViews">0</h2>
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="#overview" class="menu-link active">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#hourly-section" class="menu-link">
+                    <span>◷</span>
+                    Hourly Traffic
+                </a>
+
+                <a href="#daily-section" class="menu-link">
+                    <span>▥</span>
+                    Daily Traffic
+                </a>
+
+                <a href="#insights-section" class="menu-link">
+                    <span>◈</span>
+                    Traffic Insights
+                </a>
+
+                <p class="menu-heading">ANALYTICS</p>
+
+                <a href="#location-section" class="menu-link">
+                    <span>⌖</span>
+                    Location Analytics
+                </a>
+
+                <a href="#map-section" class="menu-link">
+                    <span>◎</span>
+                    Visitor Map
+                </a>
+
             </div>
 
-            <div class="card">
-                <h3>Total Clicks</h3>
-                <h2 id="totalClicks">0</h2>
+            <div class="sidebar-footer">
+                <p>Mantracx Analytics</p>
+                <small>Admin Panel</small>
             </div>
 
-        </section>
-
-        <!-- Hourly Traffic -->
-        <section class="dashboard-section">
-            <h2>Hourly Traffic</h2>
-
-            <!-- Hourly Traffic Line Chart -->
-            <canvas id="hourlyChart"></canvas>
-
-            <div id="hourlyReport"></div>
-        </section>
+        </aside>
 
 
-        <!-- Daily Traffic Chart -->
-        <section class="dashboard-section">
-            <h2>Daily Traffic</h2>
-            <canvas id="dailyChart"></canvas>
-        </section>
+        <!-- ================================= -->
+        <!-- MAIN DASHBOARD -->
+        <!-- ================================= -->
 
-        <!-- Peak and Lowest Traffic -->
+        <div class="main-content">
 
-        <section class="dashboard-section">
-            <h2>Traffic Insights</h2>
+            <!-- TOP HEADER -->
 
-            <div class="insights-container">
+            <header class="top-header">
 
-                <!-- Peak Traffic Card -->
-                <div class="insight-card peak-card">
-                    <h3>Peak Traffic</h3>
-                    <h2 id="peakViews">0</h2>
-                    <p>Total Page Views</p>
-                    <h4 id="peakHours">Loading...</h4>
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome to Mantracx Website Analytics</p>
                 </div>
 
-                <!-- Lowest Traffic Card -->
-                <div class="insight-card lowest-card">
-                    <h3>Lowest Traffic</h3>
-                    <h2 id="lowestViews">0</h2>
-                    <p>Total Page Views</p>
-                    <h4 id="lowestHours">Loading...</h4>
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    <span>Live Dashboard</span>
                 </div>
 
-            </div>
-        </section>
+            </header>
 
 
+            <main>
 
-        <!-- Location Analytics -->
+                <!-- ================================= -->
+                <!-- SUMMARY CARDS -->
+                <!-- ================================= -->
 
-        <!-- Location Analytics -->
-        <section class="dashboard-section">
-            <h2>Location Analytics</h2>
+                <section id="overview">
 
-            <!-- Select Location Type -->
-            <select id="locationType">
-                <option value="area">Area Wise Visitors</option>
-                <option value="city" selected>City Wise Visitors</option>
-                <option value="state">State Wise Visitors</option>
-            </select>
+                    <div class="section-heading">
+                        <div>
+                            <h2>Overview</h2>
+                            <p>Your website performance at a glance</p>
+                        </div>
+                    </div>
 
-            <!-- Location Chart -->
-            <canvas id="locationChart"></canvas>
+                    <div class="summary-cards">
 
-        </section>
+                        <div class="card visitor-card">
+                            <div class="card-top">
+                                <h3>Total Visitors</h3>
+                                <span class="card-icon">👥</span>
+                            </div>
 
-        <!-- Visitor Location Map -->
-        <section class="dashboard-section">
+                            <h2 id="totalVisitors">0</h2>
+                            <p>Website visitors</p>
+                        </div>
 
-            <h2>Live Visitor Location Map</h2>
 
-            <p>Explore visitors by their geographical location</p>
+                        <div class="card pageview-card">
+                            <div class="card-top">
+                                <h3>Total Page Views</h3>
+                                <span class="card-icon">📊</span>
+                            </div>
 
-            <!-- Interactive Map -->
-            <div id="visitorMap"></div>
+                            <h2 id="totalPageViews">0</h2>
+                            <p>Total pages viewed</p>
+                        </div>
 
-        </section>
 
-    </main>
+                        <div class="card click-card">
+                            <div class="card-top">
+                                <h3>Total Clicks</h3>
+                                <span class="card-icon">🖱️</span>
+                            </div>
 
-    <!-- Chart.js Library -->
+                            <h2 id="totalClicks">0</h2>
+                            <p>Total button clicks</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- HOURLY TRAFFIC -->
+                <!-- ================================= -->
+
+                <section id="hourly-section"
+                    class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Hourly Traffic</h2>
+                            <p>Website activity throughout the day</p>
+                        </div>
+                    </div>
+
+                    <canvas id="hourlyChart"></canvas>
+
+                    <div id="hourlyReport"></div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- DAILY TRAFFIC -->
+                <!-- ================================= -->
+
+                <section id="daily-section"
+                    class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Daily Traffic</h2>
+                            <p>Daily website visitor activity</p>
+                        </div>
+                    </div>
+
+                    <canvas id="dailyChart"></canvas>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- TRAFFIC INSIGHTS -->
+                <!-- ================================= -->
+
+                <section id="insights-section"
+                    class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Traffic Insights</h2>
+                            <p>Understand your website traffic patterns</p>
+                        </div>
+                    </div>
+
+                    <div class="insights-container">
+
+                        <div class="insight-card peak-card">
+
+                            <h3>Peak Traffic</h3>
+
+                            <h2 id="peakViews">0</h2>
+
+                            <p>Total Page Views</p>
+
+                            <h4 id="peakHours">Loading...</h4>
+
+                        </div>
+
+
+                        <div class="insight-card lowest-card">
+
+                            <h3>Lowest Traffic</h3>
+
+                            <h2 id="lowestViews">0</h2>
+
+                            <p>Total Page Views</p>
+
+                            <h4 id="lowestHours">Loading...</h4>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- LOCATION ANALYTICS -->
+                <!-- ================================= -->
+
+                <section id="location-section"
+                    class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Location Analytics</h2>
+                            <p>Visitors based on geographical location</p>
+                        </div>
+                    </div>
+
+                    <select id="locationType">
+
+                        <option value="area">
+                            Area Wise Visitors
+                        </option>
+
+                        <option value="city" selected>
+                            City Wise Visitors
+                        </option>
+
+                        <option value="state">
+                            State Wise Visitors
+                        </option>
+
+                    </select>
+
+                    <canvas id="locationChart"></canvas>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- VISITOR LOCATION MAP -->
+                <!-- ================================= -->
+
+                <section id="map-section"
+                    class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Live Visitor Location Map</h2>
+                            <p>Explore visitors by their geographical location</p>
+                        </div>
+                    </div>
+
+                    <div id="visitorMap"></div>
+
+                </section>
+
+            </main>
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Mantracx Analytics. All rights reserved.</p>
+            </footer>
+
+        </div>
+
+    </div>
+
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- socket.io -->
+    <!-- Socket.IO -->
     <script src="https://mantracx-project.onrender.com/socket.io/socket.io.js"></script>
 
     <!-- Leaflet Map JavaScript -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Connect JavaScript file -->
+    <!-- Dashboard JavaScript -->
     <script src="admin.js"></script>
-
-    <div id="notificationContainer"></div>
 
 </body>
 
